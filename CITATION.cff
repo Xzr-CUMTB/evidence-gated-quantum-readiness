@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript and dataset."
+title: "Evidence-gated qualification of quantum methods for safety-critical engineering"
+type: software
+version: 1.0.0
+date-released: 2026-08-22
+repository-code: https://github.com/Xzr-CUMTB/evidence-gated-quantum-readiness
+url: https://github.com/Xzr-CUMTB/evidence-gated-quantum-readiness
+doi: "[NEW HARVARD DATAVERSE DOI AFTER CREATION]"
+authors:
+  - family-names: Sun
+    given-names: Mengchen
+    affiliation: "College of Emergency Technology and Command, University of Emergency Management, Langfang 065201, China"
+    email: smcfuture@outlook.com
+  - family-names: Xu
+    given-names: Zirui
+    affiliation: "School of Emergency Management and Safety Engineering, China University of Mining and Technology (Beijing), Beijing 100083, China"
+    email: cumtbxuzirui@163.com
+  - family-names: Hao
+    given-names: Pengpeng
+    affiliation: "School of Management and Engineering, Capital University of Economics and Business, Beijing 100071, China"
+  - family-names: Wu
+    given-names: Peiyao
+    affiliation: "College of Emergency Technology and Command, University of Emergency Management, Langfang 065201, China"
+  - family-names: Han
+    given-names: Chengru
+    affiliation: "College of Design and Innovation, Tongji University, Shanghai 200092, China"
+  - family-names: Zhang
+    given-names: Bixing
+    affiliation: "National Institute of Natural Hazards, Ministry of Emergency Management of China, Beijing 100085, China"
+license: MIT

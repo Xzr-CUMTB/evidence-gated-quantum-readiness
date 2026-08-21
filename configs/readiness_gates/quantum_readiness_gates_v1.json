@@ -1,0 +1,54 @@
+{
+  "schema": "QUANTUM_READINESS_GATES_V1",
+  "gate_count": 7,
+  "allowed_status": [
+    "PASS",
+    "FAIL",
+    "NOT_REACHED",
+    "NOT_ESTIMABLE"
+  ],
+  "gates": [
+    {
+      "index": 0,
+      "gate_id": "SCIENTIFIC_IDENTIFIABILITY",
+      "definition": "Required label, event, topology, intervention, or uncertainty is recoverable from data/evidence."
+    },
+    {
+      "index": 1,
+      "gate_id": "PROBLEM_NONDEGENERACY",
+      "definition": "The objective contains a real trade-off and is not single-variable, single-solution, saturated, or all-combinations-equivalent."
+    },
+    {
+      "index": 2,
+      "gate_id": "CLASSICAL_CHALLENGE",
+      "definition": "Strong classical methods do not make the intended benchmark vacuous; exact speed and heuristic optimality are both audited."
+    },
+    {
+      "index": 3,
+      "gate_id": "QUANTUM_REPRESENTATION_COMPACTNESS",
+      "definition": "Decision variables, logical variables, ancillas, locality, and depth are explicit and within the route's preregistered feasibility boundary."
+    },
+    {
+      "index": 4,
+      "gate_id": "RESOURCE_FEASIBILITY",
+      "definition": "Qubits, depth, shots, latency, noise, and declared simulator/hardware execution environment are feasible for the intended test."
+    },
+    {
+      "index": 5,
+      "gate_id": "ACTIONABLE_UTILITY",
+      "definition": "The method produces utility under frozen engineering constraints and a fair quantum-versus-classical comparison where quantum testing occurred."
+    },
+    {
+      "index": 6,
+      "gate_id": "INDEPENDENT_CONFIRMATION",
+      "definition": "A genuinely independent dataset or hardware result confirms the claim without unlocking a held-out asset after failure."
+    }
+  ],
+  "QRD_rule": {
+    "definition": "greatest contiguous gate index with PASS before the first non-PASS status",
+    "G0_fail_sentinel": -1,
+    "NOT_ESTIMABLE_rule": "blocks QRD progression and cannot be skipped",
+    "NOT_REACHED_rule": "blocks progression but is not counted as FAIL"
+  },
+  "evidence_rule": "Every project-problem-gate record requires source_result, numeric_evidence, and audit_reference."
+}

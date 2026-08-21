@@ -1,0 +1,83 @@
+{
+  "schema": "ENGINEERING_QUANTUM_READINESS_FRAMEWORK_V1",
+  "scope": "auditable engineering quantum-readiness specification; no weighted score",
+  "gate_definitions": [
+    {
+      "index": 0,
+      "gate_id": "SCIENTIFIC_IDENTIFIABILITY",
+      "definition": "Required label, event, topology, intervention, or uncertainty is recoverable from data/evidence."
+    },
+    {
+      "index": 1,
+      "gate_id": "PROBLEM_NONDEGENERACY",
+      "definition": "The objective contains a real trade-off and is not single-variable, single-solution, saturated, or all-combinations-equivalent."
+    },
+    {
+      "index": 2,
+      "gate_id": "CLASSICAL_CHALLENGE",
+      "definition": "Strong classical methods do not make the intended benchmark vacuous; exact speed and heuristic optimality are both audited."
+    },
+    {
+      "index": 3,
+      "gate_id": "QUANTUM_REPRESENTATION_COMPACTNESS",
+      "definition": "Decision variables, logical variables, ancillas, locality, and depth are explicit and within the route's preregistered feasibility boundary."
+    },
+    {
+      "index": 4,
+      "gate_id": "RESOURCE_FEASIBILITY",
+      "definition": "Qubits, depth, shots, latency, noise, and declared simulator/hardware execution environment are feasible for the intended test."
+    },
+    {
+      "index": 5,
+      "gate_id": "ACTIONABLE_UTILITY",
+      "definition": "The method produces utility under frozen engineering constraints and a fair quantum-versus-classical comparison where quantum testing occurred."
+    },
+    {
+      "index": 6,
+      "gate_id": "INDEPENDENT_CONFIRMATION",
+      "definition": "A genuinely independent dataset or hardware result confirms the claim without unlocking a held-out asset after failure."
+    }
+  ],
+  "required_evidence": {
+    "G0": "source-supported labels/events/topology/interventions/uncertainty and explicit unit of analysis",
+    "G1": "objective frontier, multiplicity, trade-off, saturation, trigger leakage, and attainability audit",
+    "G2": "strong classical baselines, exact certificates where applicable, runtimes with units, and heuristic gaps",
+    "G3": "decision/logical/ancilla counts, locality, depth, and exact-equivalence audit",
+    "G4": "qubits, depth, shots, latency, noise and declared simulator/hardware feasibility",
+    "G5": "frozen engineering constraints and fair quantum-versus-classical utility comparison",
+    "G6": "independent data or hardware confirmation not selected after observing failure"
+  },
+  "stop_conditions": {
+    "sequential": "Any FAIL stops progression; NOT_ESTIMABLE and NOT_REACHED cannot be skipped.",
+    "predictive_quantum_entry": "G0 and G1 must pass before a predictive quantum test.",
+    "combinatorial_quantum_entry": "G0, G1, and G2 must pass before quantum encoding or optimization execution.",
+    "canonical_rule": "Quantum method should be entered only after G0–G2 pass."
+  },
+  "acceptable_outcomes": [
+    "POSITIVE",
+    "NEGATIVE",
+    "UNRESOLVED",
+    "NOT_ELIGIBLE_FOR_QUANTUM_TEST"
+  ],
+  "quantum_utility_rule": "POSITIVE or NEGATIVE requires passed prerequisites and an actual fair quantum-versus-classical comparison.",
+  "nonacceptable_shortcuts": [
+    "treating branches as independent datasets to inflate sample size",
+    "treating NOT_REACHED as FAIL",
+    "calling a degenerate problem a negative quantum result",
+    "using simulator feasibility as hardware confirmation",
+    "unlocking confirmation data after a failed route",
+    "confusing decision variables with QUBO logical variables",
+    "inventing weighted readiness scores",
+    "changing historical gates to improve narrative coherence"
+  ],
+  "empirical_support_domain": "battery safety only",
+  "generalizability": "GENERALIZABLE_FRAMEWORK_NEEDS_EXTERNAL_DOMAIN",
+  "minimum_external_domain_addition": 2,
+  "allowed_candidate_categories": [
+    "industrial machinery",
+    "process safety",
+    "power systems",
+    "structural health monitoring",
+    "transportation safety"
+  ]
+}

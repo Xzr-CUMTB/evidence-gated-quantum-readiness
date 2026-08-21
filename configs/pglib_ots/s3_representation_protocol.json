@@ -1,0 +1,105 @@
+{
+  "schema": "S3_REPRESENTATION_PROTOCOL_V1",
+  "task": "S3_PGLIB_OTS_QUANTUM_REPRESENTATION_RESOURCE_AUDIT",
+  "preregistered_at_utc": "2026-08-20T08:12:07.8067540Z",
+  "preregistered_at_local": "2026-08-20T16:12:07.8106870+08:00",
+  "source_framework_numeric_G3_rule_present": false,
+  "pglib_commit": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
+  "primary_instances": [
+    "pglib_opf_case57_ieee__API_STRESS",
+    "pglib_opf_case118_ieee__BASE",
+    "pglib_opf_case118_ieee__API_STRESS",
+    "pglib_opf_case300_ieee__BASE",
+    "pglib_opf_case300_ieee__API_STRESS",
+    "pglib_opf_case500_goc__BASE",
+    "pglib_opf_case500_goc__API_STRESS"
+  ],
+  "encoding_scaling_controls": [
+    "pglib_opf_case14_ieee__BASE",
+    "pglib_opf_case14_ieee__API_STRESS",
+    "pglib_opf_case30_ieee__BASE",
+    "pglib_opf_case30_ieee__API_STRESS",
+    "pglib_opf_case57_ieee__BASE"
+  ],
+  "representations": {
+    "R1_MONOLITHIC_FIXED_POINT_QUBO": {
+      "precisions_bits": [8, 12, 16],
+      "source_ranges_only": true,
+      "range_compression_from_S2_solution_prohibited": true,
+      "continuous_variables": ["in_service_generator_pg", "nonreference_bus_angle", "source_active_branch_flow"],
+      "reference_angle_handling": "one source-defined reference angle per source-connected component is exactly eliminated",
+      "variable_bits": "precision bits per retained continuous scalar",
+      "constraint_encoding": {
+        "nodal_balance": "one squared normalized equality penalty per active bus",
+        "conditional_branch_flow": "two source-bound big-M inequalities per source-active branch, each converted with a nonnegative fixed-point slack register",
+        "conditional_thermal_limit": "two inequalities per source-active branch, each converted with a nonnegative fixed-point slack register",
+        "generator_bounds": "embedded in source-derived fixed-point variable range",
+        "flow_bounds": "embedded in source-derived fixed-point variable range and reinforced conditionally by thermal inequalities",
+        "reference_angle": "exactly eliminated rather than penalized",
+        "objective": "source generator cost after source-bound normalization"
+      },
+      "logical_qubit_formula": "L + b*(G_active + (B_active-C_source) + L + 4*L)",
+      "slack_bits_formula": "4*L*b",
+      "constraint_ancillas": 0,
+      "other_ancillas": 0,
+      "penalty_normalization": "Each equality residual is divided by a source-derived maximum residual scale; the source objective is divided by a source-bound upper magnitude.",
+      "penalty_multiplier": 100.0,
+      "coupler_count_rule": "unique nonzero off-diagonal binary pairs after structural expansion of squared normalized equalities and the normalized quadratic generator cost; cancellations are retained when numerically assembled",
+      "coefficient_dynamic_range_rule": "maximum absolute nonzero assembled QUBO coefficient divided by minimum absolute nonzero coefficient above 1e-15",
+      "verification": {
+        "method": "GRID_EQUIVALENT_MIQP_WITH_EXACT_POWERMODELS_CONSTRAINTS",
+        "scope_controls": ["pglib_opf_case14_ieee__BASE", "pglib_opf_case14_ieee__API_STRESS", "pglib_opf_case30_ieee__BASE", "pglib_opf_case30_ieee__API_STRESS", "pglib_opf_case57_ieee__BASE"],
+        "scope_exact_challenging": ["pglib_opf_case57_ieee__API_STRESS", "pglib_opf_case118_ieee__BASE", "pglib_opf_case500_goc__BASE"],
+        "solver": "SCIP 10.0.3",
+        "threads": 1,
+        "relative_gap": 0.000001,
+        "time_limit_seconds": 120,
+        "purpose": "Validate source-bound fixed-point discretization without claiming that a finite penalty QUBO has been globally solved.",
+        "full_penalty_QUBO_status_if_not_globally_solved": "NOT_COMPUTATIONALLY_VERIFIABLE"
+      }
+    },
+    "R2_BINARY_MASTER_CLASSICAL_RECOURSE": {
+      "decision_qubits": "all source-active branch binaries",
+      "continuous_recourse": ["generator dispatch", "nonreference bus angles", "branch flows"],
+      "fixed_topology_runtime_source": "S2 single/pair fixed-topology DC-OPF scans",
+      "opaque_oracle_rule": "If objective evaluation requires an ordinary classical LP/QP optimizer, coherent_objective_implementable=false and the representation cannot count toward primary G3 PASS."
+    },
+    "R3_BENDERS_MASTER_DIAGNOSTIC": {
+      "required_attempts": ["pglib_opf_case14_ieee__BASE", "pglib_opf_case30_ieee__BASE", "pglib_opf_case57_ieee__API_STRESS", "pglib_opf_case118_ieee__BASE"],
+      "applicability_rule": "Standard linear Benders is directly applicable only when fixed-z recourse is an LP with valid dual-derived linear optimality/feasibility cuts. Nonzero quadratic generation cost triggers BENDERS_NOT_DIRECTLY_APPLICABLE unless a separately exact generalized method is implemented.",
+      "overhead_rule": "branch binaries, objective auxiliary, every cut, every cut slack register, and objective-encoding bits must be counted; zero executed cuts never implies zero future overhead.",
+      "objective_encoding_bits": 16,
+      "cut_slack_bits_per_cut": 16,
+      "maximum_iterations": 100,
+      "wall_time_limit_seconds": 300,
+      "relative_gap_target": 0.000001,
+      "recourse_solver": "HiGHS 1.15.1, one thread",
+      "master_solver": "SCIP 10.0.3, one thread",
+      "infeasible_binary_topology_cut": "exact no-good feasibility cut; recorded separately from dual optimality cuts"
+    },
+    "R4_PREEXACT_SCREENED_REDUCED": {
+      "secondary_only": true,
+      "candidate_source": "S2 pre-exact top-20 feasible single-switch ranking",
+      "M_values": [12, 16, 20],
+      "outside_candidate_status": "forced source-ON",
+      "exact_full_representation_claim_allowed": false,
+      "time_limit_case_comparison": "CONSISTENT_WITH_INCUMBENT_AND_BOUND, INCONSISTENT_WITH_BOUND, or NOT_CERTIFIABLE"
+      ,"solver": "SCIP 10.0.3, one thread, relative gap 1e-6, 120 second limit per reduced solve"
+    }
+  },
+  "fidelity": {
+    "PASS": {"relative_objective_error_max": 0.001, "normalized_power_balance_violation_max": 0.0001, "normalized_thermal_violation_max": 0.0001, "all_branch_binary_states_valid": true},
+    "BORDERLINE": {"relative_objective_error_max": 0.005, "normalized_power_balance_violation_max": 0.001, "normalized_thermal_violation_max": 0.001, "all_branch_binary_states_valid": true},
+    "FAIL": "outside BORDERLINE or any invalid branch state",
+    "NOT_COMPUTATIONALLY_VERIFIABLE": "full encoded optimum or finite-penalty equivalence was not certified within the frozen verification protocol"
+  },
+  "compactness": {
+    "FAITHFUL_COMPACT": ["FIDELITY_PASS", "all source branch decisions retained or exact elimination proven", "logical/native<=2", "auxiliary<=native", "no opaque classical optimization oracle", "no exponential lookup table"],
+    "FAITHFUL_BUT_BLOATED": "FIDELITY_PASS and 2<logical/native<=4",
+    "ENCODING_BLOAT": "logical/native>4",
+    "HYBRID_ORACLE_NOT_SELF_CONTAINED": "compact decision register but opaque classical optimization oracle required"
+  },
+  "domain_G3_pass": "At least two S2 challenging instances from at least two families have a primary FAITHFUL_COMPACT representation; controls and R4 cannot count.",
+  "stop_rule": "G3 FAIL implies G4 NOT_REACHED and stops S3 after scaling and failure attribution.",
+  "prohibitions": ["primary branch pruning", "solution-informed bounds", "top20 promoted to full representation", "quantum optimization", "QAOA optimization", "VQE", "annealing", "hardware", "network replication", "new PGLib cases", "figures", "manuscript"]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "task_id": "S2_PGLIB_OTS_POSITIVE_CONTROL_CALIBRATION",
+  "primary_solver": "SCIP",
+  "solver_package_version": "0.12.8",
+  "solver_library_version": "10.0.3",
+  "solver_switch": {
+    "from": "HiGHS 1.15.1",
+    "to": "SCIP 10.0.3",
+    "scope": "GLOBAL_ALL_FINAL_CASE_RESULTS",
+    "reason": "A solver-capability probe returned OTHER_ERROR for a binary quadratic objective; the fixed PGLib cases include quadratic generator costs, so full DC-OTS is MIQP and is incompatible with the installed HiGHS capability.",
+    "case_specific": false,
+    "preliminary_highs_case_outputs_discarded": true
+  },
+  "julia_version": "1.12.7",
+  "powermodels_version": "0.21.6",
+  "jump_version": "1.31.1",
+  "formulation": "PowerModels.DCPPowerModel with PowerModels.build_ots",
+  "base_and_structural_scan_method": "Independent PowerModels DC-OPF models. The baseline uses the source topology with every source-active branch ON. Each single/pair scan deep-copies the source data, sets exactly the tested source-active branch status(es) OFF, leaves every other source status unchanged, and solves a fresh DC-OPF without using an OTS result.",
+  "full_exact_method": "PowerModels.solve_ots-equivalent build_ots model with all source-active branch indicators binary and unconstrained beyond the frozen DC-OTS formulation.",
+  "optimizer_attributes": {
+    "parallel/maxnthreads": 1,
+    "limits/gap": 0.000001,
+    "limits/time": 300,
+    "display/verblevel": 0,
+    "randomization/randomseedshift": 0
+  },
+  "uniform_solver_policy": true,
+  "case_specific_solver_selection": false,
+  "timing": {
+    "primary_metric": "warm end-to-end model-build plus solve time",
+    "exact_repeats": 5,
+    "cold_start_excluded_from_gate": true,
+    "package_compilation_excluded_from_gate": true,
+    "repository_retrieval_excluded_from_gate": true,
+    "download_excluded_from_gate": true,
+    "model_build_time_recorded_separately": true,
+    "solver_time_recorded_separately": true
+  },
+  "g1_candidate_protocol": {
+    "single_scan": "all source-active branch indicators",
+    "pair_candidate_count_max": 20,
+    "ranking": "descending base-objective percentage improvement; ties by numeric branch id",
+    "pair_enumeration": "all unordered distinct pairs",
+    "synergy_threshold_percentage_points": 0.10
+  },
+  "heuristic": {
+    "name": "ITERATIVE_GREEDY_SWITCHING",
+    "initial_state": "all source-active branches ON",
+    "selection": "largest strictly positive objective improvement among currently ON branches",
+    "exact_solution_information_allowed": false,
+    "candidate_implementation": "A reusable PowerModels build_ots model is used only as a topology scanner: every branch binary is fixed to the current/candidate ON-OFF topology before each solve. This is mathematically equivalent to repeated fixed-topology DC-OPF and introduces no free OTS decision into the heuristic."
+  },
+  "forbidden_features": [
+    "load_shedding",
+    "switching_cost",
+    "switching_penalty",
+    "minimum_open_branch_constraint",
+    "artificial_load_scaling",
+    "network_replication",
+    "artificial_switch_variables"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "S1_EXTERNAL_DOMAIN_PREREGISTRATION_V1",
+  "task": "S1_EXTERNAL_DOMAIN_PROSPECTIVE_VALIDATION",
+  "selection_time": "2026-08-18T14:21:34.5453923+08:00",
+  "selection_frozen_before_external_data_download_or_analysis": true,
+  "selection_reason": "Complementary engineering task structures: run-to-failure progression and network-constrained corrective-action combinatorics.",
+  "domain_substitution_allowed": false,
+  "gate_scope": ["G0", "G1", "G2"],
+  "stop_rule": "Evaluate sequentially. Any FAIL stops the domain; later gates are NOT_REACHED. Even G0-G2 PASS only yields EXTERNAL_DOMAIN_QUANTUM_ELIGIBLE and does not authorize G3 or a quantum experiment.",
+  "domain_A": {
+    "domain_id": "INDUSTRIAL_ROTATING_MACHINERY",
+    "dataset_family": "XJTU-SY Bearing Datasets",
+    "source_preference": "WangBiaoXJTU/xjtu-sy-bearing-datasets official repository and its documented mirrors",
+    "scientific_problem": "industrial rotating machinery bearing degradation",
+    "primary_problem": "Can degradation/failure progression be defined without using a model-dependent target?",
+    "independent_unit": "bearing",
+    "G0_pass_requirements": [
+      "failure endpoint source-supported",
+      "independent-bearing identity clear",
+      "operating-condition metadata clear",
+      "no future leakage needed for target",
+      "target reproducible across bearings"
+    ],
+    "G1_thresholds_if_reached": {
+      "minimum_bearings_with_distinct_trajectories": 3,
+      "single_trivial_feature_solution_threshold": "leave-one-bearing-out balanced accuracy or survival C-index >=0.95",
+      "time_index_leakage_threshold": "elapsed time or file number alone reaches >=0.95 and is within 0.02 of the best descriptive formulation",
+      "minimum_competing_classical_formulations": 2
+    },
+    "G2_thresholds_if_reached": {
+      "split": "bearing-level only; no random window split",
+      "simple_classical_sufficient_if": "held-out-bearing primary metric >=0.90, all operating-condition holdouts >=0.85, stability success >=0.90, and batch inference median <1 ms",
+      "candidate_methods": ["Random Survival Forest", "XGBoost/gradient boosting", "causal TCN", "simple statistical prognostics", "CUSUM/kernel/RFF/Nystrom only if target is change detection"],
+      "neural_models_allowed_in_G1": false
+    }
+  },
+  "domain_B": {
+    "domain_id": "POWER_SYSTEM_RELIABILITY_AND_SECURITY",
+    "dataset_model": "RTS-GMLC",
+    "source_preference": "National Laboratory / GridMod RTS-GMLC official repository",
+    "scientific_problem": "power-system reliability and secure operation",
+    "primary_problem": "SECURITY-CONSTRAINED CORRECTIVE ACTION READINESS",
+    "contingencies": ["N-1 generator outage", "N-1 branch outage"],
+    "contingency_provenance": "CONTINGENCY_STANDARD_ENGINEERING_RULE",
+    "excluded_contingencies": ["random arbitrary multi-line failure", "N-5", "adversarial outage"],
+    "discrete_action_support_rule": "A primary discrete action is eligible only if the source/model explicitly supplies the corresponding operational variable or admissible switching/commitment semantics. Continuous controls are not binarized.",
+    "G0_pass_requirements": [
+      "network topology identifiable",
+      "contingency identifiable",
+      "security violation identifiable",
+      "corrective action variables identifiable",
+      "feasibility criterion identifiable"
+    ],
+    "G1_thresholds_if_reached": {
+      "minimum_violating_contingencies": 10,
+      "minimum_contingencies_requiring_discrete_action": 5,
+      "minimum_contingencies_requiring_more_than_one_discrete_action": 3,
+      "fixed_action_degeneracy_threshold": "one fixed action resolves >=95% of action-requiring cases",
+      "continuous_only_degeneracy_rule": "FAIL if feasible continuous redispatch resolves every audited violation and no source-supported discrete decision is required"
+    },
+    "G2_thresholds_if_reached": {
+      "classical_too_easy_if": "all nontrivial contingencies certified optimal, exact-solver median runtime <1 s, and meaningful heuristic optimality rate >=0.95",
+      "allowed_methods": ["DC/AC power flow as appropriate", "LP", "MILP only with valid discrete formulation", "CP-SAT only with valid discrete formulation", "greedy if meaningful", "enumeration for small cases"],
+      "artificial_system_replication_allowed": false
+    }
+  },
+  "prohibitions": {
+    "quantum_model": true,
+    "QML": true,
+    "QAOA": true,
+    "quantum_annealing": true,
+    "quantum_simulator": true,
+    "S0_gate_modification": true,
+    "gate_standard_reduction": true,
+    "paper_figures": true,
+    "manuscript": true,
+    "historical_battery_modification": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "S3_RESOURCE_PROTOCOL_V1",
+  "task": "S3_PGLIB_OTS_QUANTUM_REPRESENTATION_RESOURCE_AUDIT",
+  "preregistered_at_utc": "2026-08-20T08:12:07.8067540Z",
+  "preregistered_at_local": "2026-08-20T16:12:07.8106870+08:00",
+  "source_framework_numeric_G4_rule_present": false,
+  "applicability": "ONLY_IF_DOMAIN_G3_PASS",
+  "declared_local_GPU_to_verify_if_reached": "NVIDIA RTX 5070 Ti 16 GB",
+  "generic_statevector_qubits": [20, 22, 24, 26, 28, 30],
+  "statevector_precision": ["complex64", "complex128"],
+  "maximum_peak_VRAM_GB": 14.5,
+  "stop_on_OOM": true,
+  "full_state_memory_lower_bound_bytes": {"complex64": "8*2^n", "complex128": "16*2^n"},
+  "local_statevector_feasible_qubits_rule": "largest actually executed generic shallow circuit with peak VRAM<=14.5 GB and no OOM",
+  "one_layer_proxy": "one cost layer plus one mixer layer only for a G3-PASS self-contained representation; no parameter optimization",
+  "G4_LOCAL_RESOURCE_PASS": ["logical qubits<=measured local statevector feasible qubits", "one-layer compiled circuit fits without OOM", "construction/transpile succeeds", "no opaque classical optimizer per coherent cost evaluation", "estimated single-shot layer execution<=10 seconds"],
+  "domain_G4_pass": "At least one G3-PASS S2-challenging instance satisfies all local criteria.",
+  "hardware_target": "NONE",
+  "hardware_feasibility_status": "NOT_EVALUATED_NO_HARDWARE_TARGET",
+  "no_quantum_optimization": true,
+  "G3_fail_behavior": {"G4":"NOT_REACHED", "resource_environment_file":"record NOT_REACHED and do not run simulator calibration or circuit proxy"}
+}
