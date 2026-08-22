@@ -9,7 +9,7 @@ The study evaluates when safety-critical engineering tasks have sufficient scien
 
 Code: https://github.com/Xzr-CUMTB/evidence-gated-quantum-readiness
 
-Data: [NEW HARVARD DATAVERSE DOI AFTER CREATION]
+Data: https://doi.org/10.7910/DVN/EFDYGP
 
 ## Scientific overview
 

@@ -1,1 +1,1 @@
-Data are archived independently at [NEW HARVARD DATAVERSE DOI AFTER CREATION].
+Data are archived independently at https://doi.org/10.7910/DVN/EFDYGP.
