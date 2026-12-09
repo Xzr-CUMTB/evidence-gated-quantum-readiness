@@ -1,0 +1,22 @@
+model,batch_size,component,warmup_batches,measured_batches,p50_latency_ms,p95_latency_ms,p99_latency_ms,peak_VRAM_MB,cuda_synchronized,note,fold,seed,promoted_to_primary,source,training_time_s,feature_extraction_time_s,trainable_parameters,quantum_depth,two_qubit_gates,observable_count
+CA-MQRC-FP,1.0,encoder,50.0,200.0,0.3266500000003169,0.8801199999998842,1.0334220000004546,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,1.0,quantum_feature,50.0,200.0,80.67325000000025,88.11837500000122,93.09723900000084,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,1.0,head,50.0,200.0,0.0515500000002333,0.1723449999991188,0.4486069999997964,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,1.0,end_to_end,50.0,200.0,83.78439999999898,93.80026500000368,96.86434599999592,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,16.0,encoder,50.0,200.0,0.4244999999976073,0.9383200000016244,1.1295299999988369,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,16.0,quantum_feature,50.0,200.0,86.64630000000173,93.66402499999715,97.35941700000052,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,16.0,head,50.0,200.0,0.0399999999984856,0.2106999999945457,0.4903419999956781,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,16.0,end_to_end,50.0,200.0,83.87455000000443,92.6082100000002,95.40050499999964,112.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,128.0,encoder,50.0,200.0,0.6484499999999116,1.0820149999901212,1.3598150000029818,425.14990234375,True,,,,,,,,,,,
+CA-MQRC-FP,128.0,quantum_feature,50.0,200.0,342.00454999999863,368.0761350000118,377.9846239999851,425.16015625,True,,,,,,,,,,,
+CA-MQRC-FP,128.0,head,50.0,200.0,0.0536499999981288,0.2172699999917426,0.4220260000201391,425.16015625,True,,,,,,,,,,,
+CA-MQRC-FP,128.0,end_to_end,50.0,200.0,342.06380000000536,364.3324999999962,374.6930799999649,425.19140625,True,,,,,,,,,,,
+CA-MQRC-FP,1.0,data_transfer,50.0,200.0,0.0,0.0,0.0,0.0,True,input already resident on GPU,,,,,,,,,,
+CA-MQRC-FP-10q-resource-control,1.0,end_to_end,50.0,200.0,108.7996499999946,113.99960500000076,118.56368899998212,60.4150390625,,,0.0,42.0,False,STEP3A stable 50/200 resource control,,,,,,
+CA-MQRC-FP,,training_summary,,,,,,,,,,,,completed fold checkpoints,15.12306575999999,2.9328963,199.0,72.0,288.0,24.0
+Echo-State-Reservoir-CRT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.1263169533333364,0.3154927999999999,455.0,0.0,0.0,0.0
+RFF-CRT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.1834473733333348,0.0010017000000002163,903.0,0.0,0.0,0.0
+SelectiveSSM-CRT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.132329720000007,0.5331838000000002,455.0,0.0,0.0,0.0
+TCN-CRT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.1385806199999933,0.00010630000000011464,455.0,0.0,0.0,0.0
+V1-Fixed-CPQR-CRT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.209708880000005,0.04533599999999982,175.0,0.0,0.0,0.0
+XGBoost-AFT,,training_summary,,,,,,,,,,,,completed fold checkpoints,1.2019971800000122,0.22659649999999987,80.0,0.0,0.0,0.0

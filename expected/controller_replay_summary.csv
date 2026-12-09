@@ -1,0 +1,7 @@
+family,controller,block_s,statistical_unit,development_evidence_only,n_experiments,n_event,n_censored,n_detected,sensitivity,false_alarm_episodes,safe_monitoring_h,FAH_point,FAH_Poisson_UCB95,median_lead_s,p25_lead_s,late_detection_fraction,success_ge_5s,success_ge_10s,success_ge_20s,success_ge_30s,success_ge_60s,success_ge_120s
+Nystrom_RBF,POOLED_SAFE_UCB_CUSUM,,experiment,True,165,105,60,0,0.0,1,30.545464007059735,0.03273808509731192,0.15530504029318934,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Q3_REUPLOAD_PQF,POOLED_SAFE_UCB_CUSUM,,experiment,True,165,105,60,0,0.0,1,30.545464007059735,0.03273808509731192,0.15530504029318934,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RFF,POOLED_SAFE_UCB_CUSUM,,experiment,True,165,105,60,0,0.0,1,30.545464007059735,0.03273808509731192,0.15530504029318934,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Nystrom_RBF,BLOCK_CONFORMAL_MARTINGALE,5.0,experiment,True,165,105,60,0,0.0,0,30.545464007059735,0.0,0.09807453810037423,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Q3_REUPLOAD_PQF,BLOCK_CONFORMAL_MARTINGALE,5.0,experiment,True,165,105,60,0,0.0,0,30.545464007059735,0.0,0.09807453810037423,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+RFF,BLOCK_CONFORMAL_MARTINGALE,5.0,experiment,True,165,105,60,0,0.0,0,30.545464007059735,0.0,0.09807453810037423,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0

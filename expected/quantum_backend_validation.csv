@@ -1,0 +1,4 @@
+﻿family,n_states,n_observables,max_abs_error,mean_abs_error,max_requirement,mean_requirement,passed,custom_backend,reference_backend
+Q1_HE_PQF,100,24,1.0041470166477495e-06,1.63622338309085e-07,1e-05,1e-06,True,PyTorch batched statevector cuda,PennyLane default.qubit
+Q2_ZZ_PQF,100,24,9.592524625734455e-07,1.8395641518998666e-07,1e-05,1e-06,True,PyTorch batched statevector cuda,PennyLane default.qubit
+Q3_REUPLOAD_PQF,100,24,1.5096224112998158e-06,1.7381787865351317e-07,1e-05,1e-06,True,PyTorch batched statevector cuda,PennyLane default.qubit

@@ -1,0 +1,9 @@
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.6.1
+pyarrow==20.0.0
+xgboost==2.1.4
+torch==2.7.1
+PennyLane==0.38.0
+autoray==0.6.11

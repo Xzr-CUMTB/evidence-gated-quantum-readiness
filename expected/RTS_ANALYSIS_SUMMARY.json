@@ -1,0 +1,40 @@
+{
+  "data_type": "ENGINEERING_BENCHMARK_MODEL",
+  "inventory": {
+    "repository": "GridMod/RTS-GMLC",
+    "data_basis": "actual official repository files materialized locally",
+    "buses": 73,
+    "load_buses": 51,
+    "total_bus_load_mw": 8550.0,
+    "generator_records": 158,
+    "generators_positive_initial_injection": 93,
+    "ac_branches": 120,
+    "dc_branches": 1,
+    "storage_records": 22,
+    "storage_assets": 21,
+    "reserve_products": 7,
+    "timeseries_pointer_rows": 282,
+    "timeseries_unique_data_files": 24,
+    "timeseries_categories": [
+      "Area",
+      "Generator",
+      "Reserve"
+    ],
+    "geographic_metadata": true,
+    "lossless_dc_rebalance_mw": 103.97000000000116,
+    "base_dc_secure": true
+  },
+  "contingency_provenance": "mechanically generated N-1 branch and online-generator outages",
+  "N_contingencies": 213,
+  "N_branch_contingencies": 120,
+  "N_generator_contingencies": 93,
+  "N_violating_contingencies": 56,
+  "N_requiring_corrective_action": 56,
+  "N_continuous_redispatch_infeasible": 6,
+  "N_requiring_discrete_action": 0,
+  "N_requiring_more_than_one_discrete_action": 0,
+  "continuous_redispatch_solves_all_violations": false,
+  "lp_runtime_ms_median_violating": 3.20004999593948,
+  "milp_runtime_ms_median_attempted": 1.796100001229206,
+  "artificial_system_replication": false
+}

@@ -1,0 +1,5 @@
+*.m -text
+*.npy binary
+*.parquet binary
+inputs/** -text
+expected/** -text

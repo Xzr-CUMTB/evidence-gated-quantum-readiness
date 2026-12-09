@@ -1,0 +1,46 @@
+task_id,gate,metric,observed_value,counterfactual_threshold,primary_threshold,is_primary_threshold,counterfactual_gate_status,primary_gate_status,counterfactual_first_stop,decision_changed,challenge_instance_count,network_family_count,note
+T1,G5,CAPH_CRT_strict,0.0,0.0,0.0,True,FAIL,FAIL,G5,False,,,Zero actionable lead remains non-positive.
+T1,G5,CAPH_CRT_strict,0.0,1.0,0.0,False,FAIL,FAIL,G5,False,,,Zero actionable lead remains non-positive.
+T1,G5,CAPH_CRT_strict,0.0,5.0,0.0,False,FAIL,FAIL,G5,False,,,Zero actionable lead remains non-positive.
+T1,G5,CAPH_CRT_strict,0.0,10.0,0.0,False,FAIL,FAIL,G5,False,,,Zero actionable lead remains non-positive.
+T2,G5,minimum_sensitivity,0.0,0.1,0.2,False,FAIL,FAIL,G5,False,,,Sensitivity is zero; FAH constraint remains frozen.
+T2,G5,minimum_sensitivity,0.0,0.15,0.2,False,FAIL,FAIL,G5,False,,,Sensitivity is zero; FAH constraint remains frozen.
+T2,G5,minimum_sensitivity,0.0,0.2,0.2,True,FAIL,FAIL,G5,False,,,Sensitivity is zero; FAH constraint remains frozen.
+T2,G5,minimum_sensitivity,0.0,0.25,0.2,False,FAIL,FAIL,G5,False,,,Sensitivity is zero; FAH constraint remains frozen.
+T2,G5,maximum_FAH_UCB95,0.15530504029318934,0.05,0.1,False,FAIL,FAIL,G5,False,,,Sensitivity remains zero independently of FAH relaxation.
+T2,G5,maximum_FAH_UCB95,0.15530504029318934,0.075,0.1,False,FAIL,FAIL,G5,False,,,Sensitivity remains zero independently of FAH relaxation.
+T2,G5,maximum_FAH_UCB95,0.15530504029318934,0.1,0.1,True,FAIL,FAIL,G5,False,,,Sensitivity remains zero independently of FAH relaxation.
+T2,G5,maximum_FAH_UCB95,0.15530504029318934,0.125,0.1,False,FAIL,FAIL,G5,False,,,Sensitivity remains zero independently of FAH relaxation.
+T2,G5,maximum_FAH_UCB95,0.15530504029318934,0.15,0.1,False,FAIL,FAIL,G5,False,,,Sensitivity remains zero independently of FAH relaxation.
+T3,PRE_G3_STOP,minimum_ordering_accuracy,0.6131805157593123,0.65,0.75,False,FAIL,FAIL,G3_NOT_REACHED,False,,,Baseline superiority and magnitude-ready intervention requirements also remain failed.
+T3,PRE_G3_STOP,minimum_ordering_accuracy,0.6131805157593123,0.7,0.75,False,FAIL,FAIL,G3_NOT_REACHED,False,,,Baseline superiority and magnitude-ready intervention requirements also remain failed.
+T3,PRE_G3_STOP,minimum_ordering_accuracy,0.6131805157593123,0.75,0.75,True,FAIL,FAIL,G3_NOT_REACHED,False,,,Baseline superiority and magnitude-ready intervention requirements also remain failed.
+T3,PRE_G3_STOP,minimum_ordering_accuracy,0.6131805157593123,0.8,0.75,False,FAIL,FAIL,G3_NOT_REACHED,False,,,Baseline superiority and magnitude-ready intervention requirements also remain failed.
+T4,G1,minimum_fault_tolerant_coverage,0.6667,0.7,0.8,False,FAIL,FAIL,G1,False,,,Observed maximum is rounded to four decimals; saturation at K=2 independently preserves degeneracy.
+T4,G1,minimum_fault_tolerant_coverage,0.6667,0.75,0.8,False,FAIL,FAIL,G1,False,,,Observed maximum is rounded to four decimals; saturation at K=2 independently preserves degeneracy.
+T4,G1,minimum_fault_tolerant_coverage,0.6667,0.8,0.8,True,FAIL,FAIL,G1,False,,,Observed maximum is rounded to four decimals; saturation at K=2 independently preserves degeneracy.
+T4,G1,minimum_fault_tolerant_coverage,0.6667,0.85,0.8,False,FAIL,FAIL,G1,False,,,Observed maximum is rounded to four decimals; saturation at K=2 independently preserves degeneracy.
+T4,G1,minimum_fault_tolerant_coverage,0.6667,0.9,0.8,False,FAIL,FAIL,G1,False,,,Observed maximum is rounded to four decimals; saturation at K=2 independently preserves degeneracy.
+T5,G3,maximum_phase_depth_proxy,7032,500,1000,False,FAIL,FAIL,G3,False,,,Explicit-QUBO ancilla bloat independently fails compactness.
+T5,G3,maximum_phase_depth_proxy,7032,1000,1000,True,FAIL,FAIL,G3,False,,,Explicit-QUBO ancilla bloat independently fails compactness.
+T5,G3,maximum_phase_depth_proxy,7032,1500,1000,False,FAIL,FAIL,G3,False,,,Explicit-QUBO ancilla bloat independently fails compactness.
+T5,G3,maximum_phase_depth_proxy,7032,2000,1000,False,FAIL,FAIL,G3,False,,,Explicit-QUBO ancilla bloat independently fails compactness.
+T6,G0,minimum_admissible_models,1,2,3,False,FAIL,FAIL,G0,False,,,Single-model branch cannot represent structural uncertainty.
+T6,G0,minimum_admissible_models,1,3,3,True,FAIL,FAIL,G0,False,,,Single-model branch cannot represent structural uncertainty.
+T6,G0,minimum_admissible_models,1,4,3,False,FAIL,FAIL,G0,False,,,Single-model branch cannot represent structural uncertainty.
+T6,G0,minimum_admissible_models,1,5,3,False,FAIL,FAIL,G0,False,,,Single-model branch cannot represent structural uncertainty.
+T7,G1,time_index_C_index_degeneracy_threshold,1.0,0.9,0.95,False,FAIL,FAIL,G1,False,,,TIME_INDEX_DEGENERACY_HIGH_MARGIN
+T7,G1,time_index_C_index_degeneracy_threshold,1.0,0.925,0.95,False,FAIL,FAIL,G1,False,,,TIME_INDEX_DEGENERACY_HIGH_MARGIN
+T7,G1,time_index_C_index_degeneracy_threshold,1.0,0.95,0.95,True,FAIL,FAIL,G1,False,,,TIME_INDEX_DEGENERACY_HIGH_MARGIN
+T7,G1,time_index_C_index_degeneracy_threshold,1.0,0.975,0.95,False,FAIL,FAIL,G1,False,,,TIME_INDEX_DEGENERACY_HIGH_MARGIN
+T7,G1,time_index_C_index_degeneracy_threshold,1.0,0.99,0.95,False,FAIL,FAIL,G1,False,,,TIME_INDEX_DEGENERACY_HIGH_MARGIN
+T8,G1,structural_discrete_action_support,0 discrete; 0 multi-action,STRUCTURAL,5 discrete; 3 multi-action,False,FAIL,FAIL,G1,False,,,STRUCTURAL_ZERO_SUPPORT_FAILURE; continuous threshold sensitivity intentionally not manufactured.
+T9,G2,exact_runtime_challenge_threshold,12 frozen instance runtimes,0.5,1.0,False,PASS,PASS,G3,False,8.0,5.0,Frozen time-limit gap and unresolved clauses retained.
+T9,G2,exact_runtime_challenge_threshold,12 frozen instance runtimes,1.0,1.0,True,PASS,PASS,G3,False,7.0,4.0,Frozen time-limit gap and unresolved clauses retained.
+T9,G2,exact_runtime_challenge_threshold,12 frozen instance runtimes,2.0,1.0,False,PASS,PASS,G3,False,7.0,4.0,Frozen time-limit gap and unresolved clauses retained.
+T9,G2,exact_runtime_challenge_threshold,12 frozen instance runtimes,5.0,1.0,False,PASS,PASS,G3,False,6.0,4.0,Frozen time-limit gap and unresolved clauses retained.
+T9,G2,exact_runtime_challenge_threshold,12 frozen instance runtimes,10.0,1.0,False,PASS,PASS,G3,False,6.0,4.0,Frozen time-limit gap and unresolved clauses retained.
+T9,G3,logical_native_compactness_ceiling,47.3,1.5,2.0,False,FAIL,FAIL,G3,False,,,G3_HIGH_MARGIN_FAILURE; R1 FIDELITY_PASS=0 and R2 opaque-oracle failure independently remain.
+T9,G3,logical_native_compactness_ceiling,47.3,2.0,2.0,True,FAIL,FAIL,G3,False,,,G3_HIGH_MARGIN_FAILURE; R1 FIDELITY_PASS=0 and R2 opaque-oracle failure independently remain.
+T9,G3,logical_native_compactness_ceiling,47.3,3.0,2.0,False,FAIL,FAIL,G3,False,,,G3_HIGH_MARGIN_FAILURE; R1 FIDELITY_PASS=0 and R2 opaque-oracle failure independently remain.
+T9,G3,logical_native_compactness_ceiling,47.3,4.0,2.0,False,FAIL,FAIL,G3,False,,,G3_HIGH_MARGIN_FAILURE; R1 FIDELITY_PASS=0 and R2 opaque-oracle failure independently remain.

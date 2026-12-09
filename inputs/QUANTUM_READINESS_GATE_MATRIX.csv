@@ -1,0 +1,43 @@
+project,problem,gate_index,gate_id,status,source_result,numeric_evidence,quantum_utility_status,quantum_method_failed
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,0,SCIENTIFIC_IDENTIFIABILITY,PASS,Observable CRT protocol frozen,N=165 observable; 105 event; 60 censored,NEGATIVE,False
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,1,PROBLEM_NONDEGENERACY,PASS,Sensitivity/FAH/calibration/latency trade-off was nondegenerate,7 frozen horizons; four simultaneous CAPH constraints,NEGATIVE,False
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,2,CLASSICAL_CHALLENGE,PASS,Strong classical baselines were evaluated,"XGBoost, SelectiveSSM, ESN, RFF and neural baselines; best CAPH=0 s",NEGATIVE,False
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,3,QUANTUM_REPRESENTATION_COMPACTNESS,PASS,Compact reservoir feature maps were instantiated,CPQR 10 qubits depth 3; CA-MQRC 8 qubits depth 72,NEGATIVE,False
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,4,RESOURCE_FEASIBILITY,PASS,Simulator execution was feasible within the declared v2 resource boundary,CA-MQRC batch1 p95=93.800265 ms <100 ms; simulator only,NEGATIVE,False
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,5,ACTIONABLE_UTILITY,FAIL,No confirmed quantum utility under frozen engineering constraints,CPQR and best classical pooled OOF CAPH=0 s; CA-MQRC CAPH=0 s,NEGATIVE,True
+CPQR-FP v1/v2,A_RARE_EVENT_PREDICTION,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,Utility gate failed; confirmation asset remained locked,NLR sanity 0/2; Sheffield values/outcomes unexamined,NEGATIVE,True
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,0,SCIENTIFIC_IDENTIFIABILITY,PASS,Frozen CRT cohort and causal detector protocol,N=165; 105 event; 60 censored; 5 outer folds,NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,1,PROBLEM_NONDEGENERACY,PASS,Threshold/false-alarm/detection trade-off was explicit,UCB-CUSUM and block-conformal controllers,NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,2,CLASSICAL_CHALLENGE,PASS,Nyström-RBF and RFF were compared with projected quantum features,paired 2000-replicate experiment-cluster bootstrap,NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,3,QUANTUM_REPRESENTATION_COMPACTNESS,PASS,Three projected quantum feature families instantiated,selected Q3 depth=3; 20 two-qubit gates; feature dimension=24,NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,4,RESOURCE_FEASIBILITY,PASS,Selected simulator feature map met latency resource audit,batch1 end-to-end p95=17.420305 ms; hardware not tested,NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,5,ACTIONABLE_UTILITY,FAIL,Online detector route not viable for quantum or classical families,"UCB-CUSUM sensitivity=0 for Q3, Nyström and RFF; all horizon success=0",NEGATIVE,False
+CPQR-FP v3,B_SEQUENTIAL_CHANGE_DETECTION,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,Controller viability failed before independent confirmation,Sheffield locked; NLR not used,NEGATIVE,False
+QTRI,C_PROPAGATION_MODELLING,0,SCIENTIFIC_IDENTIFIABILITY,PASS,External rescue established event/topology/intervention evidence,10 experimental runs; 38 numerical simulations; 3 direct intervention operators,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,1,PROBLEM_NONDEGENERACY,PASS,Graph fitting and propagation-order objectives were nontrivial,9 observable graph runs; 5 free parameters; held-out simulations,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,2,CLASSICAL_CHALLENGE,PASS,Classical model and strong empirical baseline exposed a real modelling challenge,experimental ordering=0.613; primary graph did not beat pooled empirical delay,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,3,QUANTUM_REPRESENTATION_COMPACTNESS,NOT_REACHED,Q1 propagation model validation failed before encoding,EXPERIMENTAL_GRAPH_VALIDATED=false; magnitude-ready interventions=0,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,4,RESOURCE_FEASIBILITY,NOT_REACHED,No quantum representation was authorized,quantum algorithms used=false; QUBO built=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,5,ACTIONABLE_UTILITY,NOT_REACHED,No quantum test occurred,ready_for_Q2=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,C_PROPAGATION_MODELLING,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,No eligible result to confirm,Sheffield_accessed=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,0,SCIENTIFIC_IDENTIFIABILITY,PASS,Sensor candidates and observed event scenarios were recoverable,7 usable experiments; 36 train+2 held-out simulations; 50/12 candidates,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,1,PROBLEM_NONDEGENERACY,FAIL,Final fault-tolerant objective was degenerate/unattainable,K_OBS*=1; K_FT unattainable; robust coverage saturates at K=2,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,2,CLASSICAL_CHALLENGE,NOT_REACHED,Nondegeneracy gate failed,no frozen benchmark family,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,3,QUANTUM_REPRESENTATION_COMPACTNESS,NOT_REACHED,Diagnostic QUBOs cannot promote a failed objective,120 raw variables; 21-33 aggregated; diagnostic only,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,4,RESOURCE_FEASIBILITY,NOT_REACHED,Quantum resource test not authorized,QAOA/annealing/hardware all false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,5,ACTIONABLE_UTILITY,NOT_REACHED,No quantum comparison occurred,STOP_SENSOR_PLACEMENT_QUANTUM_ROUTE=true,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QTRI,D_SENSOR_PLACEMENT,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,No eligible result to confirm,Sheffield_accessed=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,0,SCIENTIFIC_IDENTIFIABILITY,PASS,Evidence-anchored tree and interventions were identifiable,28 basic events; 18 gates; 12 interventions; 139 MCS,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,1,PROBLEM_NONDEGENERACY,PASS,Intervention hitting set was combinatorially nontrivial,KICS 3/4/4 at beta .8/.9/.95; greedy full-cover gap 20%,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,2,CLASSICAL_CHALLENGE,PASS,Classical difficulty gate explicitly passed,4096 exact subsets; greedy gap>=5%; CP-SAT/MILP certified,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,3,QUANTUM_REPRESENTATION_COMPACTNESS,FAIL,No compact near-term encoding passed,12 decisions vs 228 explicit-QUBO logical variables; direct-HUBO depth proxy=7032>1000,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,4,RESOURCE_FEASIBILITY,NOT_REACHED,Representation compactness failed,quantum execution=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,5,ACTIONABLE_UTILITY,NOT_REACHED,No quantum-vs-classical execution,ready_for_FT2=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,E_FAULT_TREE_INTERVENTION,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,No eligible result to confirm,quantum algorithm/hardware run=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,0,SCIENTIFIC_IDENTIFIABILITY,FAIL,Evidence-backed structural uncertainty ensemble does not exist,0 source-supported conflicts; 0 groups; M_admissible=1<3,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,1,PROBLEM_NONDEGENERACY,NOT_REACHED,Scientific uncertainty gate failed,single nominal model only,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,2,CLASSICAL_CHALLENGE,NOT_REACHED,No robust ensemble benchmark,robust classical difficulty meaningful=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,3,QUANTUM_REPRESENTATION_COMPACTNESS,NOT_REACHED,Encoding diagnostics are single-model only,12-20 logical qubits; not a robust ensemble,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,4,RESOURCE_FEASIBILITY,NOT_REACHED,Quantum resource test not authorized,quantum_solver_run=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,5,ACTIONABLE_UTILITY,NOT_REACHED,No quantum comparison occurred,candidate=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False
+QFTI,F_ROBUST_FAULT_TREE_INTERVENTION,6,INDEPENDENT_CONFIRMATION,NOT_REACHED,No eligible result to confirm,ready_for_next_quantum_stage=false,NOT_ELIGIBLE_FOR_QUANTUM_TEST,False

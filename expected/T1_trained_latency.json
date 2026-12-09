@@ -1,0 +1,20 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "threads": 8,
+  "batch": 1,
+  "warmup": 50,
+  "repeats": 200,
+  "window_id": 5,
+  "fold": 0,
+  "seed": 42,
+  "checked_horizons": 7,
+  "batch1_vs_archived_risk_delta": 0.00018537044525146484,
+  "cached_head_risk_delta": 1.1920928955078125e-07,
+  "batch1_alarm_changes": 0,
+  "p50_ms": 90.19655,
+  "p95_ms": 98.05502,
+  "p99_ms": 101.28805
+}

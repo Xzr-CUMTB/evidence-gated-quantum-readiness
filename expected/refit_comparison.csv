@@ -1,0 +1,4 @@
+model,rows,max_abs_risk_difference,max_threshold_difference,alarm_disagreements
+CA-MQRC-FP,18753,0.0,0.0,0
+V1-Fixed-CPQR-CRT,18753,0.0,0.0,0
+XGBoost-AFT,6251,0.0,0.0,0

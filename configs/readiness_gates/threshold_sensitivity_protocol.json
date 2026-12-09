@@ -9,16 +9,70 @@
   "weighted_readiness_score_prohibited": true,
   "stability_rule": "PRIMARY_DECISION_STABLE when the primary first-stop decision is unchanged for a strict majority of its preregistered nearby counterfactual grid; structural zero-support decisions are assessed without inventing a continuous grid.",
   "grids": {
-    "T1_G5_CAPH_MINIMUM_SECONDS": [0.0, 1.0, 5.0, 10.0],
-    "T2_G5_MINIMUM_SENSITIVITY": [0.10, 0.15, 0.20, 0.25],
-    "T2_G5_MAXIMUM_FAH_UCB95_PER_HOUR": [0.05, 0.075, 0.10, 0.125, 0.15],
-    "T3_PRE_G3_MINIMUM_ORDERING_ACCURACY": [0.65, 0.70, 0.75, 0.80],
-    "T4_G1_MINIMUM_FAULT_TOLERANT_COVERAGE": [0.70, 0.75, 0.80, 0.85, 0.90],
-    "T5_G3_MAXIMUM_PHASE_DEPTH_PROXY": [500, 1000, 1500, 2000],
-    "T6_G0_MINIMUM_ADMISSIBLE_MODELS": [2, 3, 4, 5],
-    "T7_G1_TIME_INDEX_C_INDEX_THRESHOLD": [0.90, 0.925, 0.95, 0.975, 0.99],
-    "T9_G2_EXACT_RUNTIME_SECONDS": [0.5, 1.0, 2.0, 5.0, 10.0],
-    "T9_G3_LOGICAL_NATIVE_COMPACTNESS": [1.5, 2.0, 3.0, 4.0]
+    "T1_G5_CAPH_MINIMUM_SECONDS": [
+      0.0,
+      1.0,
+      5.0,
+      10.0
+    ],
+    "T2_G5_MINIMUM_SENSITIVITY": [
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "T2_G5_MAXIMUM_FAH_UCB95_PER_HOUR": [
+      0.05,
+      0.075,
+      0.1,
+      0.125,
+      0.15
+    ],
+    "T3_PRE_G3_MINIMUM_ORDERING_ACCURACY": [
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "T4_G1_MINIMUM_FAULT_TOLERANT_COVERAGE": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "T5_G3_MAXIMUM_PHASE_DEPTH_PROXY": [
+      500,
+      1000,
+      1500,
+      2000
+    ],
+    "T6_G0_MINIMUM_ADMISSIBLE_MODELS": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "T7_G1_TIME_INDEX_C_INDEX_THRESHOLD": [
+      0.9,
+      0.925,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "T9_G2_EXACT_RUNTIME_SECONDS": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "T9_G3_LOGICAL_NATIVE_COMPACTNESS": [
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ]
   },
   "structural_no_continuous_grid": {
     "T8_G1_RTS": {
@@ -39,8 +93,6 @@
     "no VQE",
     "no annealing",
     "no hardware",
-    "no Sheffield access",
-    "no figures",
-    "no manuscript body"
+    "no Sheffield access"
   ]
 }

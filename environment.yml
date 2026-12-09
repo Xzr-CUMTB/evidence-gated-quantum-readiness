@@ -1,7 +1,0 @@
-name: evidence-gated-quantum-readiness
-channels:
-  - conda-forge
-dependencies:
-  - python=3.11
-  - pandas=2.3.2
-  - pytest=8.4.1

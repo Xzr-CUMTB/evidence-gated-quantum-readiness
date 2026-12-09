@@ -11,12 +11,30 @@
     "name": "PGLib-OPF",
     "official_repository": "https://github.com/power-grid-lib/pglib-opf.git",
     "case_families_fixed_before_results": [
-      {"family": "pglib_opf_case14_ieee", "size_class": "SMALL"},
-      {"family": "pglib_opf_case30_ieee", "size_class": "SMALL"},
-      {"family": "pglib_opf_case57_ieee", "size_class": "MEDIUM"},
-      {"family": "pglib_opf_case118_ieee", "size_class": "MEDIUM"},
-      {"family": "pglib_opf_case300_ieee", "size_class": "LARGE"},
-      {"family": "pglib_opf_case500_goc", "size_class": "LARGE"}
+      {
+        "family": "pglib_opf_case14_ieee",
+        "size_class": "SMALL"
+      },
+      {
+        "family": "pglib_opf_case30_ieee",
+        "size_class": "SMALL"
+      },
+      {
+        "family": "pglib_opf_case57_ieee",
+        "size_class": "MEDIUM"
+      },
+      {
+        "family": "pglib_opf_case118_ieee",
+        "size_class": "MEDIUM"
+      },
+      {
+        "family": "pglib_opf_case300_ieee",
+        "size_class": "LARGE"
+      },
+      {
+        "family": "pglib_opf_case500_goc",
+        "size_class": "LARGE"
+      }
     ],
     "strata": {
       "BASE": "root case with the exact preregistered family stem",
@@ -31,24 +49,61 @@
     "post_result_cherry_picking_prohibited": true
   },
   "model_specification": {
-    "primary_toolchain": ["PowerModels.jl", "JuMP", "HiGHS"],
+    "primary_toolchain": [
+      "PowerModels.jl",
+      "JuMP",
+      "HiGHS"
+    ],
     "fallback_solver_rule": "A single global pre-result switch to SCIP is allowed only if HiGHS is incompatible; no instance-specific solver switching.",
     "formulation": "DC-OTS",
-    "variables": ["generator_dispatch", "bus_voltage_angle", "branch_flow", "in_service_branch_binary"],
+    "variables": [
+      "generator_dispatch",
+      "bus_voltage_angle",
+      "branch_flow",
+      "in_service_branch_binary"
+    ],
     "objective": "generator_cost",
-    "constraints": ["nodal_power_balance", "generator_limits", "conditional_DC_branch_flow_physics", "conditional_thermal_limits", "input_statuses", "reference_angle"],
-    "forbidden_model_features": ["load_shedding", "switching_cost", "switching_penalty", "minimum_open_branch_constraint"],
+    "constraints": [
+      "nodal_power_balance",
+      "generator_limits",
+      "conditional_DC_branch_flow_physics",
+      "conditional_thermal_limits",
+      "input_statuses",
+      "reference_angle"
+    ],
+    "forbidden_model_features": [
+      "load_shedding",
+      "switching_cost",
+      "switching_penalty",
+      "minimum_open_branch_constraint"
+    ],
     "secondary_AC_analysis": "optional_only_if_cheap_and_never_gate-determining"
   },
-  "gate_order": ["G0", "G1", "G2"],
+  "gate_order": [
+    "G0",
+    "G1",
+    "G2"
+  ],
   "stop_rule": "Evaluate gates sequentially. On the first failed or NOT_ESTIMABLE gate, do not execute later gates. If G2 passes, stop; do not execute quantum methods.",
   "gates": {
     "G0": {
       "minimum_valid_instances": 8,
-      "required_size_classes": ["SMALL", "MEDIUM", "LARGE"],
+      "required_size_classes": [
+        "SMALL",
+        "MEDIUM",
+        "LARGE"
+      ],
       "minimum_api_stress_instances": 3,
       "api_shortfall_rule": "If fewer than three preregistered API_STRESS files exist in the official repository, G0 is NOT_ESTIMABLE under the fixed protocol.",
-      "instance_validity": ["parseable_MATPOWER_case", "finite_positive_baseMVA", "at_least_one_bus", "at_least_one_generator", "at_least_one_in_service_branch", "finite_positive_branch_thermal_limits_for_switchable_branches", "valid_generator_cost_data"]
+      "instance_validity": [
+        "parseable_MATPOWER_case",
+        "finite_positive_baseMVA",
+        "at_least_one_bus",
+        "at_least_one_generator",
+        "at_least_one_in_service_branch",
+        "finite_positive_branch_thermal_limits_for_switchable_branches",
+        "valid_generator_cost_data"
+      ]
     },
     "G1": {
       "base_model": "all input-in-service branches forced on DC-OPF",
@@ -56,7 +111,7 @@
       "candidate_selection": "top 20 feasible single switches ranked only by percentage improvement over the base objective",
       "pair_scan": "all unordered pairs among the selected top 20 candidates",
       "pair_synergy_definition": "pair percentage improvement minus the larger constituent single-switch percentage improvement",
-      "pair_synergy_threshold_percentage_points": 0.10,
+      "pair_synergy_threshold_percentage_points": 0.1,
       "instance_signal": "at least two individually beneficial feasible switches and at least one tested pair whose improvement exceeds its best constituent by at least 0.10 percentage point",
       "domain_pass": "at least three signal instances, including at least one MEDIUM or LARGE instance and at least one API_STRESS instance"
     },
@@ -69,16 +124,35 @@
       "domain_pass": "at least two challenge instances from at least two distinct preregistered families, with at least one MEDIUM or LARGE instance",
       "exact_repeats": 5,
       "threads": 1,
-      "relative_mip_gap": 0.000001,
+      "relative_mip_gap": 1e-06,
       "time_limit_seconds": 300,
       "timing_rule": "warm end-to-end timing; exclude Julia compilation, package setup, repository retrieval, and download"
     }
   },
   "sanity_checks": {
-    "instances": ["pglib_opf_case14_ieee_BASE", "pglib_opf_case30_ieee_BASE"],
+    "instances": [
+      "pglib_opf_case14_ieee_BASE",
+      "pglib_opf_case30_ieee_BASE"
+    ],
     "requirement": "independent implementation or cross-implementation agreement"
   },
-  "quantum_methods_prohibited": ["QAOA", "VQE", "quantum_annealing", "QML", "quantum_simulator", "QUBO_construction", "final_HUBO_construction", "quantum_advantage_claims", "IBM_hardware", "D-Wave_hardware"],
-  "legacy_artifacts_locked": ["S0", "S1"],
-  "reporting_prohibitions": ["figures", "manuscript", "automatic_S3_entry"]
+  "quantum_methods_prohibited": [
+    "QAOA",
+    "VQE",
+    "quantum_annealing",
+    "QML",
+    "quantum_simulator",
+    "QUBO_construction",
+    "final_HUBO_construction",
+    "quantum_advantage_claims",
+    "IBM_hardware",
+    "D-Wave_hardware"
+  ],
+  "legacy_artifacts_locked": [
+    "S0",
+    "S1"
+  ],
+  "reporting_prohibitions": [
+    "automatic_S3_entry"
+  ]
 }
