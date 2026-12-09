@@ -68,4 +68,4 @@ julia --project=grid grid/run_g2.jl
 - The transmission-switching inputs use PGLib-OPF v23.07. The case files and their CC BY 4.0 license are in `inputs/pglib/`. [Pinned source](https://github.com/power-grid-lib/pglib-opf/tree/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3)
 - The RTS-GMLC network data are credited to DOE/NREL/ALLIANCE. The source data and the accompanying use and attribution terms are in `inputs/RTS/`. [RTS-GMLC](https://github.com/GridMod/RTS-GMLC)
 
-The study data archive is available in [Harvard Dataverse](https://doi.org/10.7910/DVN/EFDYGP). The software license is in `LICENSE`, and software citation metadata are in `CITATION.cff`.
+Version 1.1.0 of the software is archived on [Zenodo](https://doi.org/10.5281/zenodo.24996214). The study data are available in [Harvard Dataverse](https://doi.org/10.7910/DVN/EFDYGP). The software license is in `LICENSE`, and software citation metadata are in `CITATION.cff`.
